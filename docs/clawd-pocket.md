@@ -16,11 +16,15 @@ matching the physical board.
 
 ## Living with Clawd
 
-Clawd takes up the center of a fixed upright screen. The top row has touchable Feed, Play, and Nap buttons, aligned with the board's BOOT, PWR, and KEY buttons. Below them are his growth stage, age,
-mood, bond, and battery status. The battery icon uses the same empty, low,
+Clawd takes up the center of a fixed upright screen. The top row has touchable
+Feed, Play, and Nap buttons, aligned with the board's BOOT, PWR, and KEY
+buttons. Food, Joy, and Energy meters sit directly below those buttons. His
+name, growth stage, age, mood, bond, and battery status sit at the bottom. The
+battery icon uses the same empty, low,
 medium, full, charging, and USB-only symbols as Clawdmeter. It updates from
 the board's power management chip; USB-only power shows a plug when no battery
-percentage is available. His current thought and three short need meters sit below Clawd. Tap Clawd himself to give him attention.
+percentage is available. His current thought sits between Clawd and the
+bottom information. Tap Clawd himself to give him attention.
 
 - **Feed:** gives food and a little joy. Clawd refuses when full or within five powered minutes of a meal.
 - **Play:** a 15-second chase. Tap Clawd three times as he moves. A completed game adds joy and bond, and costs food and energy. Games have a two-minute cooldown. No reward is given for a timeout.

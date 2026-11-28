@@ -235,13 +235,13 @@ static void make_ui(int width, int height) {
 
     auto* title = label(screen, &font_styrene_48, INK);
     lv_label_set_text(title, "Clawd");
-    lv_obj_set_pos(title, margin, 61);
+    lv_obj_set_pos(title, margin, height - 73);
     subtitle = label(screen, &font_styrene_16, MUTED);
-    lv_obj_set_pos(subtitle, margin + 2, 116);
+    lv_obj_set_pos(subtitle, margin + 2, height - 21);
 
     mood_chip = surface(screen, 0xe4ebdd, LV_RADIUS_CIRCLE);
     lv_obj_set_size(mood_chip, 126, 34);
-    lv_obj_align(mood_chip, LV_ALIGN_TOP_RIGHT, -margin, 72);
+    lv_obj_align(mood_chip, LV_ALIGN_TOP_RIGHT, -margin, height - 66);
     mood_label = label(mood_chip, &font_styrene_16, INK);
     lv_obj_center(mood_label);
     if (board_caps().has_battery) {
@@ -250,7 +250,7 @@ static void make_ui(int width, int height) {
             icon_battery_charging_small_data, icon_plug_zap_small_data};
         for (int i = 0; i < 6; ++i) init_battery_image(battery_images[i], data[i]);
         battery_icon = lv_image_create(screen);
-        lv_obj_set_pos(battery_icon, width - margin - 126 - 8 - ICON_BATTERY_SMALL_W, 77);
+        lv_obj_set_pos(battery_icon, width - margin - 126 - 8 - ICON_BATTERY_SMALL_W, height - 61);
         lv_obj_set_style_image_recolor(battery_icon, lv_color_hex(INK), 0);
         lv_obj_set_style_image_recolor_opa(battery_icon, LV_OPA_COVER, 0);
         refresh_battery();
@@ -258,11 +258,11 @@ static void make_ui(int width, int height) {
     bond_label = label(screen, &font_styrene_16, MUTED);
     lv_obj_set_width(bond_label, 126);
     lv_obj_set_style_text_align(bond_label, LV_TEXT_ALIGN_CENTER, 0);
-    lv_obj_align(bond_label, LV_ALIGN_TOP_RIGHT, -margin, 114);
+    lv_obj_align(bond_label, LV_ALIGN_TOP_RIGHT, -margin, height - 23);
 
     stage_width = width - 2 * margin;
-    constexpr int stage_top = 140;
-    stage_height = height - stage_top - 100;
+    constexpr int stage_top = 102;
+    stage_height = height - stage_top - 120;
     stage = surface(screen, PAPER, 0);
     lv_obj_set_size(stage, stage_width, stage_height);
     lv_obj_set_pos(stage, margin, stage_top);
@@ -281,7 +281,7 @@ static void make_ui(int width, int height) {
     lv_obj_set_height(speech, 42);
     lv_label_set_long_mode(speech, LV_LABEL_LONG_WRAP);
     lv_obj_set_style_text_align(speech, LV_TEXT_ALIGN_CENTER, 0);
-    lv_obj_set_pos(speech, margin, height - 98);
+    lv_obj_set_pos(speech, margin, height - 117);
 
     constexpr int gap = 10;
     const int column_width = (stage_width - 2 * gap) / CARE_BUTTONS;
@@ -293,11 +293,11 @@ static void make_ui(int width, int height) {
         meter_labels[i] = label(screen, &font_styrene_16, MUTED);
         lv_obj_set_width(meter_labels[i], column_width);
         lv_obj_set_style_text_align(meter_labels[i], LV_TEXT_ALIGN_CENTER, 0);
-        lv_obj_set_pos(meter_labels[i], x, height - 49);
+        lv_obj_set_pos(meter_labels[i], x, 58);
         meters[i] = lv_bar_create(screen);
         lv_obj_remove_style_all(meters[i]);
         lv_obj_set_size(meters[i], column_width - 28, 4);
-        lv_obj_set_pos(meters[i], x + 14, height - 25);
+        lv_obj_set_pos(meters[i], x + 14, 83);
         lv_obj_set_style_bg_color(meters[i], lv_color_hex(0xebe0d5), 0);
         lv_obj_set_style_bg_opa(meters[i], LV_OPA_COVER, 0);
         lv_obj_set_style_bg_opa(meters[i], LV_OPA_COVER, LV_PART_INDICATOR);
